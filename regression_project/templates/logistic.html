@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Logistic Regression Prediction</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.container{
+width:420px;
+margin:auto;
+margin-top:80px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+h2{
+color:#333;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:6px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#28a745;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#218838;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+color:blue;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Heart Disease Prediction (Logistic Regression)</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text" name="age" placeholder="Age">
+
+<input type="text" name="sex" placeholder="Sex (0 = Female, 1 = Male)">
+
+<input type="text" name="cp" placeholder="Chest Pain Type">
+
+<input type="text" name="trestbps" placeholder="Resting Blood Pressure">
+
+<input type="text" name="chol" placeholder="Cholesterol">
+
+<input type="text" name="thalach" placeholder="Maximum Heart Rate">  
+
+<br><br>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+Prediction : {{ result }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
